@@ -114,6 +114,87 @@ function elegirFigura() {
     }
 }
 
+const Imagen = document.getElementById('btnChangeImageNext')
+function nextimage() {
+    const imgs = [
+        "img/imagen.jpg",
+        "img/imagen2.jpg",
+        "img/imagen3.jpg"
+    ]
+    const img = document.getElementById('mainImage');
+    let currentImage = img.getAttribute('src')
+    let siguiente = imgs[0]
+    imgs.forEach((src, index) => {
+        if (currentImage === imgs[index]) {
+            if (index < imgs.length - 1) {
+                siguiente = imgs[index + 1];
+            } else {
+                siguiente = imgs[0]
+            }
+        }
+    });
+    img.setAttribute('src', siguiente)
+}
+
+
+const btnPrevImage = document.getElementById('btnChangeImagePrev')
+function prevImage() {
+    const imgs = [
+        "img/imagen.jpg",
+        "img/imagen2.jpg",
+        "img/imagen3.jpg"
+    ]
+    const img = document.getElementById('mainImage');
+    let currentImage = img.getAttribute('src')
+    let anterior = imgs[imgs.length - 1]
+    imgs.forEach((src, index) => {
+        if (currentImage === imgs[index]) {
+            if (index > 0) {
+                anterior = imgs[index - 1];
+            } else {
+                anterior = imgs[imgs.length - 1]
+            }
+        }
+    });
+    img.setAttribute('src', anterior)
+}
+
+
+const btnDisplayNone = document.getElementById('btnToggleImage')
+function changeDisplayImage() {
+    const img = document.getElementById('mainImage');
+    img.classList.toggle('display')
+}
+
+
+const btnAlt = document.getElementById('btnChangeAlt');
+function altPrompt() {
+    const img = document.getElementById('mainImage')
+    img.setAttribute('alt', prompt('ingrese el alt que quiere que tenga la imagen'))
+}
+
+
+const changeUrl = document.getElementById('btnChangeLink')
+function changeLinkImg() {
+    const siteToVisit = document.getElementById('mainLink')
+    siteToVisit.setAttribute('href', prompt('Ingrese una Url'))
+}
+
+
+const setTarget = document.getElementById('btnOpenLink')
+function setTargetA() {
+    const siteTarget = document.getElementById('mainLink')
+    siteTarget.setAttribute('target', '_blank')
+    siteTarget.setAttribute('href', 'https://github.com/alejoriano06')
+}
+
+
+const btnRemoveHref = document.getElementById('btnDisableLink')
+function disableLink() {
+    const tagA = document.getElementById('mainLink')
+    tagA.removeAttribute('href')
+}
+
 
 
 
@@ -133,6 +214,13 @@ document.addEventListener('DOMContentLoaded', function(){
     eliminarParrafo.addEventListener('click', eliminarUltimoParrafo);
     colorHEX.addEventListener('click', cambioColorHEX);
     Figurass.addEventListener('click', elegirFigura);
+    Imagen.addEventListener('click', nextimage);
+    btnPrevImage.addEventListener('click', prevImage);
+    btnDisplayNone.addEventListener('click', changeDisplayImage);
+    btnAlt.addEventListener('click', altPrompt);
+    changeUrl.addEventListener('click', changeLinkImg);
+    setTarget.addEventListener('click', setTargetA);
+    btnRemoveHref.addEventListener('click', disableLink);
     
     
 });
