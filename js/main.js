@@ -43,14 +43,80 @@ function moverDerecha(){
     figura.style.transform = 'translateX(200px)';
 };
 
-const boton_cambiar_titulo = document.getElementById('mainTitle');
-function cambiarTitulo(){
-    let nuevoTitulo = prompt('cambiar el titulo');
-     document.title = nuevoTitulo;
-    
 
-
+const cambiarTitulo = document.getElementById('btnChangeTitle')
+function changeMainTitle() {
+    let title = document.getElementById('mainTitle');
+    title.textContent = prompt('Ingrese el nuevo titulo')
 }
+
+
+const cambiarParrafo = document.getElementById('btnChangeParagraph')
+function cambioParrafo() {
+    let paragraph = document.getElementById('mainParagraph');
+    paragraph.textContent = prompt('Ingrese el nuevo contenido del parrafo')
+}
+const añadirParrafo = document.getElementById('btnAddParagraph')
+function agregarParrafo() {
+    let nuevoTexto = prompt("Ingrese el texto del nuevo párrafo:");
+    if (!nuevoTexto) {
+        nuevoTexto = "Párrafo agregado dinámicamente."; 
+    }
+
+    let nuevoParrafo = document.createElement("p");
+    nuevoParrafo.textContent = nuevoTexto;
+
+    document.body.appendChild(nuevoParrafo); 
+}
+
+const eliminarParrafo = document.getElementById('btnRemoveParagraph')
+function eliminarUltimoParrafo() {
+    let parrafos = document.getElementsByTagName("p");
+    if (parrafos.length > 0) {
+        let ultimoParrafo = parrafos[parrafos.length - 1];
+        ultimoParrafo.remove();
+    } else {
+        alert("No hay párrafos para eliminar.");
+    }
+}
+
+
+
+
+const colorHEX = document.getElementById('btnHexColor');
+function cambioColorHEX() {
+    let element = document.getElementById('btnHexColor')
+    element.style.background = prompt('Ingrese un color en hexagesimal para su figura')
+}
+
+const Figurass = document.getElementById('btnChooseFigure')
+function elegirFigura() {
+    let key = prompt("Ingrese la figura que desea (circulo, estrella, cuadrado)");
+
+    let figure = document.getElementById("figure");
+
+    // Limpiar clases anteriores
+    figure.className = "box";
+
+    switch (key?.toLowerCase()) {
+        case "circulo":
+            figure.classList.add("circle");
+            break;
+        case "estrella":
+            figure.classList.add("star");
+            break;
+        case "cuadrado":
+            figure.classList.add("square");
+            break;
+        default:
+            alert("Figura no válida. Escriba: circulo, estrella o cuadrado.");
+            break;
+    }
+}
+
+
+
+
 
 document.addEventListener('DOMContentLoaded', function(){
     boton_circulo.addEventListener('click', circulo);
@@ -61,7 +127,13 @@ document.addEventListener('DOMContentLoaded', function(){
     boton_mover_abajo.addEventListener('click', moverAbajo);
     boton_mover_izquierda.addEventListener('click', moverIzquierda);
     boton_mover_derecha.addEventListener('click', moverDerecha);
-    boton_cambiar_titulo.addEventListener('click', cambiarTitulo);
+    cambiarTitulo.addEventListener('click', changeMainTitle);
+    cambiarParrafo.addEventListener('click', cambioParrafo);
+    añadirParrafo.addEventListener('click',agregarParrafo);
+    eliminarParrafo.addEventListener('click', eliminarUltimoParrafo);
+    colorHEX.addEventListener('click', cambioColorHEX);
+    Figurass.addEventListener('click', elegirFigura);
+    
     
 });
 
